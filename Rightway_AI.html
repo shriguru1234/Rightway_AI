@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rightway AI</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2064%2064%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20role%3D%22img%22%20aria-label%3D%22Rightway%20AI%20logo%22%3E%3Cpath%20d%3D%22M32%204%2055%2012v18c0%2015-10%2026-23%2030C19%2056%209%2045%209%2030V12z%22%20fill%3D%22%23B3D3C8%22%20stroke%3D%22%231F2933%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2225%22%20r%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%23EB6824%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M32%2033v15M26%2041h12%22%20stroke%3D%22%23EB6824%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M14%2053c8%203%2016-3%2022-1s10-1%2014-5%22%20fill%3D%22none%22%20stroke%3D%22%233D5A75%22%20stroke-width%3D%222.5%22%20stroke-dasharray%3D%221%205%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M47%2014l1.6%203.4L52%2019l-3.4%201.6L47%2024l-1.6-3.4L42%2019l3.4-1.6z%22%20fill%3D%22%231F2933%22/%3E%3C/svg%3E"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101B35;--teal:#19B6A4;--teal-ink:#0B6E63;--lav:#B9A5FF;--ice:#F4F7FB;--sky:#65A9F3;--amber:#F4B95F;--amber-ink:#7A4B00;--tile:#fff;--ink:#101B35;--muted:#4B5563;--blue-tile:#0066CC;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--ice);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;line-height:1.5}
+a{color:var(--blue-tile)}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+nav.side{background:var(--navy);color:#fff;padding:1.25rem 1rem;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:.25rem}
+.brand{font-weight:700;font-size:1.25rem;padding:.25rem .75rem 1rem;display:flex;gap:.5rem;align-items:center}
+.brand i{width:1.6rem;height:1.6rem;border-radius:.6rem;background:linear-gradient(135deg,var(--teal),var(--lav));display:inline-block}
+nav.side a{color:#E6ECF8;text-decoration:none;padding:.6rem .75rem;border-radius:.9rem;display:flex;gap:.6rem;font-size:.95rem}
+nav.side a[aria-current=page]{background:var(--teal);color:var(--navy);font-weight:600}
+nav.side a:hover:not([aria-current]){background:rgba(255,255,255,.1)}
+main{padding:1.5rem;min-width:0}
+.wrap{max-width:64rem;margin:0 auto}
+h1{font-size:1.9rem;margin:.2rem 0 .3rem;letter-spacing:-.02em}
+h2{font-size:1.2rem;margin:0 0 .5rem}
+.tile h3{font-size:1.25rem;font-weight:600;color:inherit;margin:0 0 .4rem}
+.sub{color:var(--muted);margin:0 0 1.25rem}
+.badge{display:inline-block;font-size:.75rem;font-weight:700;padding:.15rem .6rem;border-radius:99px;background:var(--amber);color:var(--navy)}
+.badge.t{background:var(--teal);color:var(--navy)}.badge.l{background:var(--lav);color:var(--navy)}.badge.n{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(140px,auto);gap:1rem;max-width:64rem;margin:0 auto 1rem}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:.75rem;padding:1.5rem;border-radius:1.5rem;background:var(--tile);color:var(--muted);box-shadow:0 1px 2px rgb(0 0 0/.05);transition:transform 200ms ease,box-shadow 200ms ease;min-width:0}
+a.tile{text-decoration:none}
+a.tile:hover,.tile.go:hover{transform:scale(1.02);box-shadow:0 10px 30px rgb(0 0 0/.08)}
+.tile--wide{grid-column:span 2}.tile--full{grid-column:span 4}
+.tile--feature{grid-column:span 2;grid-row:span 2;padding:2rem;background:linear-gradient(135deg,#1B2A55,#4A2FA8);color:#fff}
+.tile--blue{background:var(--blue-tile);color:#fff}.tile--teal{background:var(--teal);color:var(--navy)}
+.tile--lav{background:var(--lav);color:var(--navy)}.tile--dark{background:var(--navy);color:#fff}
+.tile--amber{background:#FDEFD2;color:var(--navy)}
+.big{font-size:2.4rem;font-weight:700;line-height:1;color:inherit}
+.btn{border:0;border-radius:99px;padding:.65rem 1.2rem;font-weight:600;cursor:pointer;background:var(--teal);color:var(--navy);text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.07)}.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.sm{padding:.35rem .8rem;font-size:.85rem}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.card{background:#fff;border-radius:1.5rem;padding:1.25rem;box-shadow:0 1px 2px rgb(0 0 0/.05);margin-bottom:1rem}
+label{font-weight:600;font-size:.9rem;display:block;margin-bottom:.25rem;color:var(--ink)}
+input,select,textarea{width:100%;padding:.6rem .8rem;border-radius:.9rem;border:1.5px solid #B8C2D6;background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.split{display:grid;grid-template-columns:1.4fr 1fr;gap:1rem}
+.map{width:100%;height:auto;border-radius:1.5rem;background:var(--navy);display:block}
+.bar{height:.6rem;border-radius:99px;background:#E1E7F2;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.bar.na i{background:repeating-linear-gradient(45deg,var(--amber),var(--amber) 6px,#fff 6px,#fff 12px)}
+.ind{display:grid;grid-template-columns:9rem 1fr 4.5rem;gap:.6rem;align-items:center;font-size:.9rem;margin:.35rem 0}
+.agent{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem 0;color:var(--navy)}
+.dot{width:.9rem;height:.9rem;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--navy);flex:none;margin-top:.3rem}
+.dot.run{background:var(--navy);animation:pulse 1s infinite}.dot.done{background:var(--teal-ink);box-shadow:none}.dot.fail{background:var(--amber-ink);box-shadow:none}
+@keyframes pulse{50%{opacity:.35}}
+.chat{max-height:24rem;overflow:auto;display:flex;flex-direction:column;gap:.6rem;padding:.25rem}
+.msg{padding:.7rem 1rem;border-radius:1.1rem;max-width:85%;white-space:pre-wrap}
+.msg.u{background:var(--blue-tile);color:#fff;align-self:flex-end}.msg.a{background:#EAE4FF;color:var(--navy)}
+.hero{background:linear-gradient(160deg,var(--navy) 55%,#2A2370);color:#fff;border-radius:2rem;padding:3rem 2rem;margin-bottom:1rem}
+.hero h1{font-size:2.8rem;max-width:34rem}.hero p{max-width:34rem;color:#DCE5F5}
+.note{font-size:.85rem;color:var(--muted)}
+.list{list-style:none;margin:0;padding:0}.list li{padding:.7rem 0;border-bottom:1px solid #E1E7F2}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem;z-index:9}
+.mob{display:none}
+@media(max-width:860px){.app{grid-template-columns:1fr}nav.side{display:none}.mob{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--navy);overflow-x:auto;padding:.4rem .4rem calc(.4rem + env(safe-area-inset-bottom,0px));gap:.2rem;z-index:5}.mob a{color:#fff;text-decoration:none;padding:.5rem .7rem;border-radius:.8rem;font-size:.8rem;white-space:nowrap}.mob a[aria-current=page]{background:var(--teal);color:var(--navy)}main{padding:1rem 1rem 5rem}.split,.two{grid-template-columns:1fr}.hero h1{font-size:2rem}}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(120px,auto);gap:.75rem}.tile--feature,.tile--wide,.tile--full{grid-column:span 2}.ind{grid-template-columns:7rem 1fr 3.5rem}}
+@media(prefers-reduced-motion:no-preference){.tile{animation:reveal 500ms ease-out backwards}.tile:nth-child(2){animation-delay:60ms}.tile:nth-child(3){animation-delay:120ms}.tile:nth-child(4){animation-delay:180ms}.tile:nth-child(n+5){animation-delay:240ms}}
+@keyframes reveal{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){.tile,.dot.run{animation:none!important;transition:none}}
+
+:root{--navy:#1F2933;--ink:#1F2933;--teal:#EB6824;--teal-ink:#8A3A0C;--lav:#B3D3C8;--ice:#F6EAB9;--sky:#829EB8;--amber:#F2C14E;--amber-ink:#5C3B00;--tile:#FFFBEA;--blue-tile:#829EB8;--muted:#3E4C59}
+body{font-family:"Noto Sans Tamil",-apple-system,"Segoe UI","Nirmala UI",Latha,sans-serif}
+a{color:#2F4A63}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.75rem;padding:.5rem 1rem;background:var(--ice);border-bottom:2px solid var(--sky);height:3.4rem}
+.top .brand{padding:0;font-size:1.15rem;color:var(--navy);flex:1}
+.brand svg{width:2rem;height:2rem;flex:none}
+.hb{background:var(--lav);border:0;border-radius:.7rem;width:2.5rem;height:2.5rem;font-size:1.3rem;cursor:pointer;color:var(--navy)}
+.lang{display:flex;border:2px solid var(--sky);border-radius:99px;overflow:hidden}
+.lang button{border:0;background:transparent;padding:.25rem .8rem;font-weight:700;color:var(--navy);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--teal)}
+.app{grid-template-columns:auto 1fr}
+nav.side{display:flex;background:var(--lav);color:var(--navy);width:64px;overflow:hidden;top:3.4rem;height:calc(100vh - 3.4rem);transition:width .25s ease;padding:1rem .6rem}
+body.open nav.side{width:240px}
+nav.side .brand{padding:.25rem .3rem 1rem;white-space:nowrap}
+nav.side a{color:var(--navy);white-space:nowrap;align-items:center}
+nav.side a:hover:not([aria-current]){background:rgba(31,41,51,.1)}
+nav.side a[aria-current=page]{background:var(--teal);color:var(--navy)}
+nav.side a span,nav.side .brand span{opacity:0;transition:opacity .2s}
+body.open nav.side a span,body.open nav.side .brand span{opacity:1}
+.scrim{display:none}
+@media(max-width:860px){.app{grid-template-columns:1fr}nav.side{display:flex;position:fixed;left:0;top:3.4rem;z-index:30;width:240px;transform:translateX(-100%);transition:transform .25s ease}body.open nav.side{transform:none}nav.side a span,nav.side .brand span{opacity:1}body.open .scrim{display:block;position:fixed;inset:3.4rem 0 0 0;background:rgba(31,41,51,.4);z-index:25}.mob{display:none}main{padding-bottom:1rem}}
+.hero{background:var(--lav);color:var(--navy)}.hero p{color:var(--navy)}
+.tile--feature{background:var(--sky);color:var(--navy)}.tile--blue{color:var(--navy)}
+.tile--amber{background:#FBE3B0}.card{background:var(--tile)}
+.msg.u{background:var(--sky);color:var(--navy)}.msg.a{background:var(--lav)}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;margin-right:.4rem;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:.5rem;border-bottom:1px solid var(--lav);text-align:left;vertical-align:top}
+.lg{display:inline-flex;gap:.2rem;align-items:center;margin-right:1rem;font-size:.85rem}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"></header><div class="scrim"></div><div class="app"><nav class="side" aria-label="Main"></nav><main id="main" tabindex="-1"><div class="wrap" id="view"></div></main></div>
+<nav class="mob" aria-label="Mobile"></nav>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mem={};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?(k in mem?mem[k]:d):JSON.parse(v)}catch{return k in mem?mem[k]:d}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const LOC={"Anna University, Guindy":[13.0108,80.2352],"T. Nagar":[13.0418,80.2341],"Marina Beach":[13.05,80.2824],"Adyar":[13.0012,80.2565],"Velachery":[12.9815,80.218],"Tambaram":[12.9249,80.1],"Guindy":[13.0067,80.2206],"Chennai Central":[13.0827,80.2707],"Egmore":[13.0732,80.2609],"OMR (Thoraipakkam)":[12.9516,80.241],"Sholinganallur":[12.901,80.2279],"Koyambedu":[13.0694,80.1948]};
+const SVC=[["Rajiv Gandhi Government General Hospital","hospital",13.0806,80.2757],["Apollo Hospitals, Greams Road","hospital",13.0604,80.2518],["Guindy Police Station","police",13.0087,80.2193],["T. Nagar Police Station","police",13.042,80.233],["Egmore Police Station","police",13.077,80.261],["Adyar Police Station","police",13.007,80.257]];
+const PAGES=[["home","Home","🏠"],["route","Find Routes","🧭"],["compare","Route Comparison","⚖️"],["insights","Safety Analysis","🛡️"],["lighting","Street Lighting Analysis","💡"],["services","Nearby Emergency Services","🏥"],["assistant","AI Travel Assistant","💬"],["history","Route History","🕘"],["profile","Settings","⚙️"],["dashboard","Dashboard","📊"],["reports","Community Reports","📝"]];
+const S={o:"Anna University, Guindy",d:"T. Nagar",sel:0,a:null,chat:[],run:null,type:"all"};
+const km=(a,b)=>{const r=x=>x*Math.PI/180,h=Math.sin(r(b[0]-a[0])/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(r(b[1]-a[1])/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+function rng(str){let h=2166136261;for(const c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h+=0x6D2B79F5;let t=Math.imul(h^h>>>15,1|h);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}}
+const IND=[["lighting","Street lighting",.2,"% of segments mapped lit",0,100],["visibility","Road visibility",.1,"index",0,10],["pedestrian","Pedestrian infrastructure",.18,"% with footpath",0,100],["transit","Public transport access",.12,"stops within 400 m",0,12],["activity","Public activity",.1,"index",0,10],["hospitals","Hospitals near route",.1,"within 2 km",0,4],["police","Police stations near route",.1,"within 2 km",0,4],["access","Emergency accessibility",.1,"index",0,10]];
+const night=()=>{const h=new Date().getHours();return h>=19||h<6};
+const tick=ms=>new Promise(r=>setTimeout(r,ms));
+const proj=([la,lo])=>[20+(lo-80.08)/.22*560,410-(la-12.88)/.23*400];
+const fmt=n=>Math.round(n);
+const LOGO=`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rightway AI logo"><path d="M32 4 55 12v18c0 15-10 26-23 30C19 56 9 45 9 30V12z" fill="#B3D3C8" stroke="#1F2933" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="25" r="8" fill="none" stroke="#EB6824" stroke-width="4"/><path d="M32 33v15M26 41h12" stroke="#EB6824" stroke-width="4" stroke-linecap="round"/><path d="M14 53c8 3 16-3 22-1s10-1 14-5" fill="none" stroke="#3D5A75" stroke-width="2.5" stroke-dasharray="1 5" stroke-linecap="round"/><path d="M47 14l1.6 3.4L52 19l-3.4 1.6L47 24l-1.6-3.4L42 19l3.4-1.6z" fill="#1F2933"/></svg>`;
+const RC=["#EB6824","#3D5A75","#1F2933","#5E9E8A","#B8860B"];
+let LANG=store.get("lang","en");
+const TA={"Home": "முகப்பு", "Find Routes": "வழிகளைக் கண்டறி", "Route Comparison": "வழி ஒப்பீடு", "Safety Analysis": "பாதுகாப்பு பகுப்பாய்வு", "Street Lighting Analysis": "தெருவிளக்கு பகுப்பாய்வு", "Nearby Emergency Services": "அருகிலுள்ள அவசர சேவைகள்", "AI Travel Assistant": "AI பயண உதவியாளர்", "Route History": "வழி வரலாறு", "Settings": "அமைப்புகள்", "Dashboard": "டாஷ்போர்டு", "Community Reports": "சமூக அறிக்கைகள்", "Welcome to Rightway AI": "Rightway AI-க்கு வரவேற்கிறோம்", "AI-powered route insights that help women make more informed travel decisions across Chennai.": "சென்னை முழுவதும் பெண்கள் தகவலறிந்து பயண முடிவுகளை எடுக்க உதவும் AI வழி நுண்ணறிவு.", "Find a Route": "வழியைக் கண்டறி", "Start": "தொடக்கம்", "Destination": "சேருமிடம்", "Map preview": "வரைபட முன்னோட்டம்", "How AI-powered safety analysis works": "AI பாதுகாப்பு பகுப்பாய்வு எவ்வாறு செயல்படுகிறது", "Rightway AI compares real alternative routes using lighting, transport access and nearby emergency services, shows what data exists and what is missing, and explains every recommendation. It never guarantees a route is safe.": "உண்மையான மாற்று வழிகளை தெருவிளக்கு, பொதுப் போக்குவரத்து, அருகிலுள்ள அவசர சேவைகள் அடிப்படையில் Rightway AI ஒப்பிட்டு, எந்தத் தரவு உள்ளது, எது இல்லை என்பதைக் காட்டி, ஒவ்வொரு பரிந்துரையையும் விளக்குகிறது. ஒரு வழி பாதுகாப்பானது என்று அது உறுதி அளிப்பதில்லை.", "Quick actions": "விரைவு செயல்கள்", "Run demo scenario": "டெமோவை இயக்கு", "Rightway AI is a hackathon prototype. Not an emergency service. In an emergency call 112.": "Rightway AI ஒரு முன்மாதிரி. இது அவசர சேவை அல்ல. அவசரநிலையில் 112-ஐ அழைக்கவும்.", "Route intelligence": "வழி நுண்ணறிவு", "Analyse routes": "வழிகளை ஆய்வு செய்", "Use my location": "எனது இருப்பிடத்தைப் பயன்படுத்து", "Rightway AI agent": "Rightway AI முகவர்", "Why this recommendation": "இந்தப் பரிந்துரை ஏன்", "(recommended)": "(பரிந்துரைக்கப்பட்டது)", "Shortest": "குறுகிய வழி", "Fastest": "வேகமான வழி", "Safer indicators": "சிறந்த பாதுகாப்பு குறிகாட்டிகள்", "Alternative 1": "மாற்று வழி 1", "Alternative 2": "மாற்று வழி 2", "Alternative 3": "மாற்று வழி 3", "Route": "வழி", "Distance": "தூரம்", "Time": "நேரம்", "Lighting coverage": "விளக்குப் பரவல்", "Transport stops": "போக்குவரத்து நிறுத்தங்கள்", "Hospitals": "மருத்துவமனைகள்", "Police stations": "காவல் நிலையங்கள்", "Score": "மதிப்பெண்", "Confidence": "நம்பகத்தன்மை", "Run an analysis first.": "முதலில் ஒரு பகுப்பாய்வை இயக்கவும்.", "Hide streetlight layer": "தெருவிளக்கு அடுக்கை மறை", "Show streetlight layer": "தெருவிளக்கு அடுக்கைக் காட்டு", "Verified lighting information": "சரிபார்க்கப்பட்ட விளக்குத் தகவல்", "Limited or uncertain information": "குறைந்த அல்லது உறுதியற்ற தகவல்", "No reliable lighting data": "நம்பகமான விளக்குத் தரவு இல்லை", "Insufficient data": "போதிய தரவு இல்லை", "Lighting coverage by route": "வழி வாரியாக விளக்குப் பரவல்", "How lighting affects recommendations": "விளக்கு பரிந்துரைகளை எவ்வாறு பாதிக்கிறது", "Lighting carries more weight at night. Routes with no lighting data are not treated as dark: that indicator is left out and the confidence figure falls.": "இரவில் விளக்கு அமைப்புக்கு அதிக எடை கொடுக்கப்படும். விளக்குத் தரவு இல்லாத வழிகள் இருட்டாகக் கருதப்படுவதில்லை; அந்தக் குறிகாட்டி விலக்கப்பட்டு நம்பகத்தன்மை குறையும்.", "Missing data does not mean a road is dark.": "தரவு இல்லை என்றால் சாலை இருட்டு என்று பொருள் அல்ல.", "lamps": "விளக்குகள்", "Unavailable": "கிடைக்கவில்லை", "Travel assistant": "பயண உதவியாளர்", "Safety insights": "பாதுகாப்பு நுண்ணறிவு", "Emergency services": "அவசர சேவைகள்", "Travel history": "பயண வரலாறு", "Community reports": "சமூக அறிக்கைகள்", "Profile and settings": "சுயவிவரம் மற்றும் அமைப்புகள்", "DEMO MODE": "டெமோ முறை", "Send": "அனுப்பு", "Delete": "நீக்கு", "All": "அனைத்தும்", "Hospital": "மருத்துவமனை", "Police": "காவல்", "Open directions": "வழிகாட்டுதலைத் திற", "Save preferences": "விருப்பங்களைச் சேமி", "Submit report": "அறிக்கையைச் சமர்ப்பி", "In an emergency call 112.": "அவசரநிலையில் 112-ஐ அழைக்கவும்.", "Delete all history": "அனைத்து வரலாற்றையும் நீக்கு"};
+function tr(root){document.documentElement.lang=LANG;if(LANG!=="ta")return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const x=n.nodeValue.trim();if(!x||n.parentNode.closest("script,style"))continue;let t=TA[x];if(!t&&/^Route [A-E]$/.test(x))t="வழி "+x.slice(6);if(t)n.nodeValue=n.nodeValue.replace(x,t)}}
+const roleOf=a=>{const r=a.routes,sh=r.reduce((b,x,i)=>x.dist<r[b].dist?i:b,0),fa=r.reduce((b,x,i)=>x.dur<r[b].dur?i:b,0);let alt=0;return r.map((x,i)=>{const t=[];if(i===sh)t.push("Shortest");if(i===fa)t.push("Fastest");if(i===a.best)t.push("Safer indicators");if(!t.length)t.push("Alternative "+(++alt));return t})};
+const srcNote=a=>`Routes: ${a.live?"OSRM (live)":"demonstration routes"}. `+(a.osm?`Lighting, transport and emergency counts: OpenStreetMap via Overpass, retrieved ${new Date(a.osmAt).toLocaleDateString()}, completeness unknown. Other indicators: simulated demo data.`:"Infrastructure indicators: simulated demo data. Real OpenStreetMap data could not be retrieved, so no lighting coverage is shown.");
+
+
+async function runAgents(o,d,ui){
+  const log=[];const step=async(id,label,fn)=>{ui(id,label,"run");const t=performance.now();await tick(120);try{const r=await fn();log.push({id,ms:fmt(performance.now()-t)});ui(id,label,"done",r.note);return r}catch(e){ui(id,label,"fail",e.message);throw e}};
+  const p=await step("orch","Orchestrator: understanding destination",async()=>{if(!LOC[o]||!LOC[d]||o===d)throw new Error("Choose two different Chennai locations.");return{note:`${o} to ${d}`}});
+  const R=await step("route","Route Agent: retrieving routes",async()=>{
+    const A=LOC[o],B=LOC[d],line=km(A,B);let live=null;
+    try{const c=new AbortController();setTimeout(()=>c.abort(),8000);
+      const j=await(await fetch(`https://router.project-osrm.org/route/v1/driving/${A[1]},${A[0]};${B[1]},${B[0]}?alternatives=3&overview=full&geometries=geojson`,{signal:c.signal})).json();
+      if(j.routes&&j.routes.length)live=j.routes.slice(0,5).map((r,i)=>({name:"Route "+"ABCDE"[i],dist:r.distance/1000,dur:r.duration/60,pts:r.geometry.coordinates.map(([x,y])=>[y,x]),live:true}))}catch{}
+    const routes=live||[{name:"Route A",dist:line*1.22,dur:line*1.22/22*60,pts:null,live:false,off:-22},{name:"Route B",dist:line*1.38,dur:line*1.38/22*60,pts:null,live:false,off:32}];
+    return{routes,line,note:live?`${routes.length} live routes from OSRM`:"OSRM unreachable here. Showing labelled demonstration routes."}});
+  const D=await step("data","Data Agent: checking infrastructure information",async()=>{
+    const r=rng(o+d+night()),stamp=new Date().toISOString();
+    const data=R.routes.map((rt,i)=>{const v={};IND.forEach(([k,,,,lo,hi])=>{v[k]=lo+r()*(hi-lo)});
+      if(i===0)v.lighting=null; if(i===1){v.pedestrian=Math.max(v.pedestrian,70);v.transit=Math.min(v.transit,7)} if(i===0)v.transit=Math.max(v.transit,8);
+      if(i===2)v.police=null;return v});
+    const missing=data.map(v=>IND.filter(([k])=>v[k]==null).map(x=>x[1]));
+    return{data,missing,stamp,note:`Source: simulated demo data. ${missing.flat().length} indicator(s) missing.`}});
+  const ov=(i,k,l,v)=>{D.data[i][k]=v;D.missing[i]=D.missing[i].filter(x=>x!==l)};
+  const Lg=await step("light","Lighting Agent: reading OpenStreetMap data",async()=>{
+   const none=n=>({ok:false,lamps:[],light:null,note:n});
+   const pts=R.routes.flatMap(r=>r.pts||[]);
+   if(!pts.length)return none("Demonstration routes have no real geometry, so no lighting analysis.");
+   try{
+    const la=pts.map(p=>p[0]),lo=pts.map(p=>p[1]),m=.01,bb=[Math.min(...la)-m,Math.min(...lo)-m,Math.max(...la)+m,Math.max(...lo)+m].map(x=>x.toFixed(4)).join(",");
+    const q=`[out:json][timeout:20];(node["highway"="street_lamp"](${bb});nwr["amenity"~"^(hospital|police)$"](${bb});node["highway"="bus_stop"](${bb}););out center 8000;`;
+    const c=new AbortController();setTimeout(()=>c.abort(),15000);
+    const els=(await(await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(q),signal:c.signal})).json()).elements||[];
+    const P=e=>[e.lat??e.center?.lat,e.lon??e.center?.lon],T=e=>e.tags||{},F=f=>els.filter(f).map(P).filter(p=>p[0]!=null);
+    const lamps=F(e=>T(e).highway==="street_lamp"),stops=F(e=>T(e).highway==="bus_stop"),hos=F(e=>T(e).amenity==="hospital"),pol=F(e=>T(e).amenity==="police");
+    const m2=(a,b)=>Math.hypot((b[1]-a[1])*108000,(b[0]-a[0])*110540),enough=lamps.length>=30;
+    const light=R.routes.map((r,i)=>{
+     const s=[];(r.pts||[]).forEach((p,k,A)=>{if(!k){s.push(p);return}const q=A[k-1],n=Math.max(1,Math.round(m2(q,p)/100));for(let t=1;t<=n;t++)s.push([q[0]+(p[0]-q[0])*t/n,q[1]+(p[1]-q[1])*t/n])});
+     const smp=s.map(p=>{let d=1e9;for(const l of lamps){const x=m2(p,l);if(x<d)d=x}return[p[0],p[1],d<=40?2:d<=100?1:0]});
+     const g=smp.filter(x=>x[2]===2).length,cov=enough&&smp.length?Math.round(100*g/smp.length):null;
+     const near=L=>L.filter(x=>s.some(p=>m2(p,x)<2000)).length,stp=stops.filter(x=>s.some(p=>m2(p,x)<400)).length;
+     if(cov!=null)ov(i,"lighting","Street lighting",cov);
+     if(hos.length)ov(i,"hospitals","Hospitals near route",Math.min(4,near(hos)));
+     if(pol.length)ov(i,"police","Police stations near route",Math.min(4,near(pol)));
+     if(stops.length)ov(i,"transit","Public transport access",Math.min(12,stp));
+     return{samples:smp,cov,n:smp.length,lamps:lamps.filter(l=>s.some(p=>m2(p,l)<100)).length,stops:stp,hos:near(hos),pol:near(pol)}});
+    return{ok:true,lamps:lamps.slice(0,2500),light,at:new Date().toISOString(),note:`${lamps.length} streetlights, ${hos.length} hospitals, ${pol.length} police stations, ${stops.length} bus stops from OpenStreetMap`+(enough?"":". Too few mapped streetlights for coverage percentages.")}
+   }catch(e){return none("OpenStreetMap (Overpass) unreachable: lighting analysis unavailable. Missing data is not treated as dark.")}});
+  const Sf=await step("safety","Safety Intelligence Agent: scoring indicators",async()=>{
+    const scores=D.data.map(v=>{let sw=0,sum=0,avail=0,tot=0;const parts={};
+      IND.forEach(([k,,w,,lo,hi])=>{const wt=w*(night()&&k==="lighting"?1.5:night()&&k==="activity"?1.3:1);tot+=wt;
+        if(v[k]==null){parts[k]=null;return}const n=Math.min(1,Math.max(0,(v[k]-lo)/(hi-lo)));parts[k]=n;sum+=wt*n;sw+=wt;avail+=wt});
+      return{parts,score:sw?100*sum/sw:0,conf:Math.round(100*avail/tot)}});
+    const best=scores.reduce((b,s,i)=>s.score>scores[b].score?i:b,0);
+    return{scores,best,note:`Highest weighted score: ${R.routes[best].name}`}});
+  const E=await step("assist","Assistant Agent: preparing explanation",async()=>{
+    const b=Sf.best,rt=R.routes[b],s=Sf.scores[b],top=IND.map(([k,l])=>[l,s.parts[k]]).filter(x=>x[1]!=null).sort((a,c)=>c[1]-a[1]).slice(0,2).map(x=>x[0].toLowerCase());
+    const text=`${rt.name} scores highest (${fmt(s.score)}/100) on the indicators we have, mainly because of ${top.join(" and ")}. This is a comparison of available indicators, not a guarantee of safety.`;
+    return{text,note:"Explanation built from computed scores"}});
+  return{o,d,when:new Date().toISOString(),night:night(),routes:R.routes,line:R.line,data:D.data,missing:D.missing,scores:Sf.scores,best:Sf.best,why:E.text,live:R.routes[0].live,log,lamps:Lg.lamps,light:Lg.light,osm:Lg.ok,osmAt:Lg.at};
+}
+
+function mapSvg(a,pts,svcs,op){
+  const P=n=>proj(LOC[n]);let g=`<svg class="map" viewBox="0 0 600 420" role="img" aria-label="Schematic map of Chennai with selected locations and routes"><rect width="600" height="420" fill="#E8F0EA"/><path d="M470 0 Q500 120 520 200 Q540 300 560 420 L600 420 L600 0Z" fill="#B3D3C8"/><text x="540" y="60" fill="#1F2933" font-size="11" text-anchor="middle">Bay of Bengal</text>`;
+  Object.keys(LOC).forEach(n=>{const[x,y]=P(n);g+=`<circle cx="${x}" cy="${y}" r="3" fill="#829EB8"/><text x="${x+6}" y="${y+3}" fill="#1F2933" font-size="9">${esc(n.split(",")[0])}</text>`});
+  (svcs||[]).forEach(s=>{const[x,y]=proj([s[2],s[3]]);g+=`<rect x="${x-4}" y="${y-4}" width="8" height="8" rx="2" fill="${s[1]==="police"?"#3D5A75":"#C0392B"}"><title>${esc(s[0])}</title></rect>`});
+  if(op&&op.light&&a&&S.layer!==false)(a.lamps||[]).forEach(l=>{const[x,y]=proj(l);g+=`<circle cx="${fmt(x)}" cy="${fmt(y)}" r="1.8" fill="#2E8B57" opacity=".8"/>`});
+  if(a){a.routes.forEach((r,i)=>{let d;if(r.pts){d="M"+r.pts.map(q=>proj(q).map(fmt).join(",")).join("L")}else{const A=P(a.o),B=P(a.d),mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1;d=`M${A} Q${mx-dy/l*r.off},${my+dx/l*r.off} ${B}`}
+    const on=i===S.sel;g+=`<path d="${d}" fill="none" stroke="${RC[i%5]}" stroke-width="${on?6:3}" stroke-opacity="${on?1:.55}" ${r.live?"":'stroke-dasharray="8 6"'}/>`})}
+  if(op&&op.light&&a&&a.light&&a.light[S.sel])a.light[S.sel].samples.forEach(([la,lo,st])=>{const[x,y]=proj([la,lo]);g+=`<circle cx="${fmt(x)}" cy="${fmt(y)}" r="3.2" fill="${["#8A939B","#E0A526","#2E8B57"][st]}" stroke="#1F2933" stroke-width=".6"/>`});
+  (pts||[]).forEach((n,i)=>{const[x,y]=P(n);g+=`<circle cx="${x}" cy="${y}" r="8" fill="${i?"#1F2933":"#3D5A75"}"/><text x="${x}" y="${y+3.5}" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">${i?"B":"A"}</text>`});
+  return g+`</svg>`}
+
+const opts=()=>Object.keys(LOC).map(n=>`<option value="${esc(n)}">`).join("");
+const demoBadge=()=>'<span class="badge">DEMO MODE</span>';
+function indRows(a,i){const s=a.scores[i];return IND.map(([k,l,,u],j)=>{const n=s.parts[k],raw=a.data[i][k];return`<div class="ind"><span>${l}</span><div class="bar ${n==null?"na":""}" role="img" aria-label="${l}: ${n==null?"missing":fmt(n*100)+" of 100"}"><i style="width:${n==null?100:n*100}%"></i></div><span>${n==null?"Missing":fmt(n*100)}</span></div>`}).join("")}
+
+const V={
+home(){const a=S.a;return`<section class="hero"><div class="row">${LOGO.replace("<svg",'<svg style="width:4rem;height:4rem"')}<span class="badge n">Chennai prototype</span></div><h1>Welcome to Rightway AI</h1><p>AI-powered route insights that help women make more informed travel decisions across Chennai.</p>
+<form id="hf" class="row" style="margin-top:1rem"><div style="flex:1;min-width:10rem"><label for="ho">Start</label><input id="ho" list="ll" value="${esc(S.o)}" required></div><div style="flex:1;min-width:10rem"><label for="hd">Destination</label><input id="hd" list="ll" value="${esc(S.d)}" required></div><datalist id="ll">${opts()}</datalist><button class="btn" type="submit" style="align-self:flex-end">Find a Route</button></form></section>
+<div class="split"><div class="card"><h2>Map preview</h2>${mapSvg(a,a?[a.o,a.d]:[S.o,S.d].filter(n=>LOC[n]))}</div><div><div class="card"><h2>How AI-powered safety analysis works</h2><p>Rightway AI compares real alternative routes using lighting, transport access and nearby emergency services, shows what data exists and what is missing, and explains every recommendation. It never guarantees a route is safe.</p></div><div class="card"><h2>Quick actions</h2><div class="row"><a class="btn sm" href="#route">Find Routes</a><button class="btn sm ghost" id="demo" style="color:var(--navy)">Run demo scenario</button><a class="btn sm ghost" href="#lighting" style="color:var(--navy)">Street Lighting Analysis</a></div></div></div></div>
+<footer class="note" style="text-align:center;padding:1rem">Rightway AI is a hackathon prototype. Not an emergency service. In an emergency call 112.</footer>`},
+compare(){const a=S.a;if(!a)return`<h1>Route Comparison</h1><div class="card"><p>Run an analysis first.</p><a class="btn" href="#route">Find Routes</a></div>`;const ro=roleOf(a),lc=i=>a.light&&a.light[i]&&a.light[i].cov!=null?a.light[i].cov+"%":"Insufficient data";
+return`<h1>Route Comparison</h1><p class="sub">${esc(a.o)} → ${esc(a.d)}</p><div class="card" style="overflow-x:auto"><table><thead><tr><th>Route</th><th>Distance</th><th>Time</th><th>Lighting coverage</th><th>Transport stops</th><th>Hospitals</th><th>Police stations</th><th>Score</th><th>Confidence</th></tr></thead><tbody>${a.routes.map((r,i)=>{const L=a.light&&a.light[i];return`<tr><td><span class="sw" style="background:${RC[i%5]}"></span>${r.name}<br>${ro[i].map(x=>`<span class="badge">${x}</span>`).join(" ")}</td><td>${r.dist.toFixed(1)} km</td><td>${fmt(r.dur)} min</td><td>${lc(i)}</td><td>${L?L.stops:"–"}</td><td>${L?L.hos:"–"}</td><td>${L?L.pol:"–"}</td><td>${fmt(a.scores[i].score)}</td><td>${a.scores[i].conf}%</td></tr>`}).join("")}</tbody></table></div><div class="card"><h2>Why this recommendation</h2><p>${esc(a.why)}</p><p class="note">${srcNote(a)}</p></div>`},
+lighting(){const a=S.a,on=S.layer!==false;if(!a)return`<h1>Street Lighting Analysis</h1><div class="card"><p>Run an analysis first.</p><a class="btn" href="#route">Find Routes</a> <button class="btn ghost" id="demo" style="color:var(--navy)">Run demo scenario</button></div>`;const i=S.sel;
+return`<h1>Street Lighting Analysis</h1><p class="sub">${esc(a.o)} → ${esc(a.d)} ${a.osm?'<span class="badge t">OpenStreetMap</span>':'<span class="badge">Unavailable</span>'}</p>
+<div class="split"><div>${mapSvg(a,[a.o,a.d],null,{light:1})}<div class="row" style="margin-top:.6rem"><button class="btn sm" data-layer="1" aria-pressed="${on}">${on?"Hide streetlight layer":"Show streetlight layer"}</button></div><div style="margin-top:.6rem"><span class="lg"><span class="sw" style="background:#2E8B57"></span><span>Verified lighting information</span></span><span class="lg"><span class="sw" style="background:#E0A526"></span><span>Limited or uncertain information</span></span><span class="lg"><span class="sw" style="background:#8A939B"></span><span>No reliable lighting data</span></span></div></div>
+<div><div class="card"><h2>Lighting coverage by route</h2>${a.routes.map((r,j)=>{const l=a.light&&a.light[j],c=l&&l.cov;return`<button class="btn sm ${j===i?"":"ghost"}" data-r="${j}" style="${j===i?"":"color:var(--navy);"}margin:.2rem 0"><span class="sw" style="background:${RC[j%5]}"></span>${r.name}</button><div class="ind" style="grid-template-columns:5.5rem 1fr 7rem"><span>${l?l.lamps+" ":"–"}<small>${l?"lamps":""}</small></span><div class="bar ${c==null?"na":""}"><i style="width:${c==null?100:c}%"></i></div><span>${c==null?"Insufficient data":c+"%"}</span></div>`}).join("")}</div>
+<div class="card"><h2>How lighting affects recommendations</h2><p>Lighting carries more weight at night. Routes with no lighting data are not treated as dark: that indicator is left out and the confidence figure falls.</p><p class="note">${srcNote(a)}</p><p class="note">Missing data does not mean a road is dark.</p></div></div></div>`},
+dashboard(){const a=S.a,h=store.get("hist",[]),r=store.get("reports",[]);return`<h1>Dashboard</h1><p class="sub">Welcome back. ${demoBadge()}</p>
+<div class="grid"><div class="tile tile--feature"><h3>Start a new journey</h3><p>Run the one-click demo: Anna University, Guindy to T. Nagar.</p><div class="row"><button class="btn" id="demo">Run demo scenario</button><a class="btn ghost" href="#route">Choose locations</a></div></div>
+<div class="tile tile--wide go"><h3>Map preview</h3>${mapSvg(a,a?[a.o,a.d]:[])}</div>
+<div class="tile tile--lav"><div class="big">${h.length}</div><p>Journeys saved</p></div><div class="tile tile--teal"><div class="big">${r.length}</div><p>Community reports</p></div>
+<div class="tile tile--wide tile--amber"><h3>AI insight</h3><p style="color:var(--navy)">${a?esc(a.why):"No analysis yet. Run the demo to see an explainable comparison."}</p></div>
+<div class="tile tile--wide"><h3>Data freshness</h3><p>${a?`Analysis run ${new Date(a.when).toLocaleString()}. Indicators are simulated demo data, ${a.live?"routes are live OSRM":"routes are demonstration routes"}.`:"Nothing analysed yet."}</p></div>
+<a class="tile tile--dark" href="#services"><h3>Nearby services</h3><p style="color:#DCE5F5">${SVC.length} sample entries</p></a><a class="tile tile--blue" href="#history"><h3>Recent journeys</h3><p style="color:#fff">${h[0]?esc(h[0].o+" to "+h[0].d):"None yet"}</p></a></div>`},
+route(){const a=S.a;return`<h1>Route intelligence</h1><p class="sub">${demoBadge()} Indicators are simulated. Routes are live only when the routing service responds.</p>
+<form class="card" id="rf"><div class="two"><div><label for="o">Start</label><input id="o" list="ll" value="${esc(S.o)}" required></div><div><label for="d">Destination</label><input id="d" list="ll" value="${esc(S.d)}" required></div></div><datalist id="ll">${opts()}</datalist><div class="row" style="margin-top:.8rem"><button class="btn" type="submit">Analyse routes</button><button class="btn ghost" type="button" id="loc" style="color:var(--navy)">Use my location</button><span class="note" id="err" role="alert"></span></div></form>
+<div class="split"><div><div id="mapbox">${mapSvg(a,a?[a.o,a.d]:[S.o,S.d].filter(n=>LOC[n]))}</div><div class="note" style="margin-top:.5rem">${a?(a.live?"Live routes from OSRM.":"Demonstration routes (dashed). Not live navigation. Distances are straight-line distance times a demo factor; durations assume 22 km/h."):"Schematic map. Select locations and analyse."}</div></div>
+<div><div class="card" id="agents"><h2>Rightway AI agent</h2>${agentHtml()}</div></div></div>${a?results(a):""}`},
+assistant(){return`<h1>Travel assistant</h1><p class="sub"><span class="badge l">Demo assistant: rule-based, no LLM connected</span> Answers use your latest route analysis.</p>
+<div class="card"><div class="chat" id="chat" aria-live="polite">${S.chat.map(m=>`<div class="msg ${m.r}">${esc(m.t)}</div>`).join("")||'<p class="note">No messages yet. Pick a prompt below.</p>'}</div>
+<div class="row" style="margin:.8rem 0">${["Compare my two routes","Why did you recommend this route?","What information is missing?","Are there hospitals near my destination?","Which route has better lighting information?"].map(q=>`<button class="btn sm ghost" style="color:var(--navy)" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
+<form class="row" id="cf"><label class="skip" for="cq">Message</label><input id="cq" style="flex:1" placeholder="Ask about your route" maxlength="300"><button class="btn" type="submit">Send</button></form></div>`},
+insights(){const a=S.a;const comp=[["Street lighting",62],["Pedestrian paths",74],["Transport stops",81],["Emergency info",55]];return`<h1>Safety insights</h1><p class="sub"><span class="badge">DEMO DATA</span> Sample figures only. They describe the demo dataset, not real Chennai statistics.</p>
+<div class="grid"><div class="tile tile--wide"><h3>Data completeness (demo)</h3>${comp.map(c=>`<div class="ind"><span>${c[0]}</span><div class="bar"><i style="width:${c[1]}%"></i></div><span>${c[1]}%</span></div>`).join("")}</div>
+<div class="tile tile--wide tile--lav"><h3>Latest comparison</h3>${a?a.routes.map((r,i)=>`<div class="ind"><span>${r.name}</span><div class="bar"><i style="width:${a.scores[i].score}%"></i></div><span>${fmt(a.scores[i].score)}</span></div>`).join("")+`<p>Confidence: ${a.scores.map((s,i)=>a.routes[i].name+" "+s.conf+"%").join(", ")}</p>`:"<p>Run an analysis to compare routes here.</p>"}</div>
+<div class="tile tile--wide tile--dark"><h3>Sources</h3><p style="color:#DCE5F5">Indicators: simulated, generated ${a?new Date(a.when).toLocaleString():"when you analyse"}. Routing: OpenStreetMap-based OSRM when reachable.</p></div><div class="tile tile--wide tile--amber"><h3>Limits</h3><p style="color:var(--navy)">Missing indicators are excluded and lower the confidence figure. Scores are not predictions of safety.</p></div></div>`},
+services(){const L=SVC.filter(s=>S.type==="all"||s[1]===S.type);return`<h1>Emergency services</h1><p class="sub"><span class="badge">DEMO MODE</span> Sample entries with approximate positions. Check addresses and contacts before relying on them.</p>
+<div class="card" style="background:#FDEFD2"><strong>In an emergency call 112.</strong> Ambulance: 108. Women helpline: 1091. Rightway AI cannot dispatch help.</div>
+<div class="row" style="margin-bottom:1rem" role="group" aria-label="Filter">${["all","hospital","police"].map(t=>`<button class="btn sm ${S.type===t?"":"ghost"}" style="${S.type===t?"":"color:var(--navy)"}" data-t="${t}" aria-pressed="${S.type===t}">${t==="all"?"All":t[0].toUpperCase()+t.slice(1)}</button>`).join("")}</div>
+<div class="split">${mapSvg(null,[],L)}<div class="card"><ul class="list">${L.map(s=>`<li><strong>${esc(s[0])}</strong><br><span class="note">${s[1]}, approximate location</span><br><a href="https://www.openstreetmap.org/directions?to=${s[2]}%2C${s[3]}" target="_blank" rel="noopener">Open directions</a></li>`).join("")}</ul></div></div>`},
+history(){const h=store.get("hist",[]);return`<h1>Travel history</h1><p class="sub">Stored only in this browser. Delete anytime.</p><div class="card">${h.length?`<ul class="list">${h.map(x=>`<li class="row" style="justify-content:space-between"><span><strong>${esc(x.o)} to ${esc(x.d)}</strong><br><span class="note">${new Date(x.when).toLocaleString()}. Recommended ${esc(x.best)} (${x.score}/100)</span></span><button class="btn sm ghost" style="color:var(--navy)" data-del="${x.id}" aria-label="Delete journey ${esc(x.o)} to ${esc(x.d)}">Delete</button></li>`).join("")}</ul><button class="btn" id="clr" style="margin-top:1rem">Delete all history</button>`:'<p>No journeys yet. <a href="#route">Analyse a route</a> to save one.</p>'}</div>`},
+reports(){const r=store.get("reports",[]);const seed=[{c:"Street lighting",t:"Sample: lights out along a stretch near a bus stop.",s:"Community reported",w:"2026-11-20",demo:1},{c:"Pedestrian accessibility",t:"Sample: footpath blocked by parked vehicles.",s:"Pending review",w:"2026-11-22",demo:1}];return`<h1>Community reports</h1><p class="sub">Observations from people, not established facts.</p>
+<div class="split"><form class="card" id="pf"><h2>Submit an observation</h2><label for="pc">Category</label><select id="pc">${["Street lighting","Road conditions","Pedestrian accessibility","Public transport availability","Infrastructure problem"].map(x=>`<option>${x}</option>`).join("")}</select><label for="pt" style="margin-top:.6rem">Description</label><textarea id="pt" rows="4" maxlength="500" required minlength="15"></textarea><label for="pl" style="margin-top:.6rem">Area (optional, no home addresses)</label><input id="pl" list="ll" maxlength="60"><datalist id="ll">${opts()}</datalist><input id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-999px" aria-hidden="true"><p class="note" id="pe" role="alert"></p><button class="btn" type="submit">Submit report</button></form>
+<div class="card"><h2>Recent reports</h2><ul class="list">${[...r,...seed].map((x,i)=>`<li><span class="badge ${x.s==="Verified"?"t":""}">${x.s}</span> ${x.demo?'<span class="badge n">DEMO DATA</span>':""}<br><strong>${esc(x.c)}</strong>${x.l?" near "+esc(x.l):""}<br>${esc(x.t)}<br><span class="note">${esc(x.w)}. Anonymous.</span></li>`).join("")}</ul></div></div>`},
+profile(){const p=store.get("prefs",{mode:"Walking",lang:"English",acc:false});return`<h1>Profile and settings</h1><p class="sub">Sign-in needs the backend, which is not part of this preview. Preferences stay in this browser.</p><form class="card" id="prf"><div class="two"><div><label for="pm">Preferred travel mode</label><select id="pm">${["Walking","Auto or cab","Bus","Metro or train"].map(x=>`<option ${p.mode===x?"selected":""}>${x}</option>`).join("")}</select></div><div><label for="pg">Preferred language</label><select id="pg">${["English","Tamil","Hindi"].map(x=>`<option ${p.lang===x?"selected":""}>${x}</option>`).join("")}</select></div></div><label style="margin-top:.8rem"><input type="checkbox" id="pa" style="width:auto" ${p.acc?"checked":""}> Prefer step-free routes</label><button class="btn" type="submit" style="margin-top:1rem">Save preferences</button> <span class="note" id="ps" role="status"></span></form>`}
+};
+function agentHtml(){const rows=S.run||[];return rows.length?rows.map(r=>`<div class="agent"><span class="dot ${r.st}"></span><div><strong>${esc(r.label)}</strong>${r.note?`<br><span class="note" style="color:#3B3470">${esc(r.note)}</span>`:""}</div></div>`).join(""):'<p class="note">Idle. Analyse a route to see each agent run.</p>'}
+function results(a){const i=S.sel,roles=roleOf(a);return`${a.routes.length<3?`<div class="card" role="status">Only ${a.routes.length} route(s) returned by the routing service, so fewer alternatives are shown.</div>`:""}<div class="grid" style="margin-top:1rem">${a.routes.map((r,j)=>`<button class="tile ${j===i?"tile--blue":""} go" data-r="${j}" style="border:0;text-align:left;cursor:pointer;font:inherit" aria-pressed="${j===i}"><h3><span class="sw" style="background:${RC[j%5]}"></span>${r.name}${j===a.best?" <span>(recommended)</span>":""}</h3><div>${roles[j].map(x=>`<span class="badge n">${x}</span>`).join(" ")}</div><div class="big">${fmt(a.scores[j].score)}</div><span>${r.dist.toFixed(1)} km, about ${fmt(r.dur)} min${r.live?"":" (demo estimate)"}. Confidence ${a.scores[j].conf}%</span></button>`).join("")}<div class="tile tile--wide tile--lav"><h3>Why this recommendation</h3><p style="color:var(--navy)">${esc(a.why)}</p><span class="note" style="color:var(--navy)">${a.night?"Night weighting applied.":"Daytime weighting."} ${srcNote(a)}</span></div></div>
+<div class="card"><h2>${a.routes[i].name} indicators</h2>${indRows(a,i)}<p class="note">${a.missing[i].length?"Missing: "+a.missing[i].join(", ")+".":"No indicators missing."} Striped bars mean no data.</p></div>`}
+
+function reply(q){const a=S.a;if(!a)return"I don’t have a route analysis yet. Run one on the Route intelligence page or use the demo scenario on the Dashboard.";q=q.toLowerCase();const b=a.routes[a.best],sc=a.scores;
+ if(/hospital/.test(q)){const n=SVC.filter(s=>s[1]==="hospital"&&km(LOC[a.d],[s[2],s[3]])<4).map(s=>s[0]);return n.length?`Sample entries within about 4 km of ${a.d}: ${n.join("; ")}. Check these with an official source.`:`No sample hospital entries are near ${a.d}. That reflects the demo list, not the city.`}
+ if(/missing|incomplete/.test(q))return a.missing.map((m,i)=>`${a.routes[i].name}: ${m.length?m.join(", "):"nothing missing"}`).join("\n");
+ if(/light/.test(q))return a.routes.map((r,i)=>`${r.name}: ${sc[i].parts.lighting==null?"no lighting data":"lighting score "+fmt(sc[i].parts.lighting*100)+"/100 (simulated)"}`).join("\n");
+ if(/why|recommend|explain/.test(q))return a.why;
+ return a.routes.map((r,i)=>`${r.name}: ${r.dist.toFixed(1)} km, score ${fmt(sc[i].score)}/100, confidence ${sc[i].conf}%`).join("\n")+`\n${b.name} leads. These are demo indicators, not verified facts.`}
+
+async function analyse(o,d){S.o=o;S.d=d;S.run=[];S.sel=0;const upd=()=>{const e=$("#agents");if(e){e.innerHTML="<h2>Rightway AI agent</h2>"+agentHtml();tr(e)}};
+ try{S.a=await runAgents(o,d,(id,label,st,note)=>{const x=S.run.find(r=>r.id===id);if(x)Object.assign(x,{st,note});else S.run.push({id,label,st,note});upd()});
+  S.sel=S.a.best;const h=store.get("hist",[]);h.unshift({id:Date.now(),o,d,when:S.a.when,best:S.a.routes[S.a.best].name,score:fmt(S.a.scores[S.a.best].score)});store.set("hist",h.slice(0,20));return true}catch(e){const er=$("#err");if(er)er.textContent=e.message;return false}}
+
+function bind(){const p=location.hash.slice(1)||"home";
+ $("#demo")?.addEventListener("click",async()=>{location.hash="route";await tick(50);await analyse("Anna University, Guindy","T. Nagar");render()});
+ $("#rf")?.addEventListener("submit",async e=>{e.preventDefault();await analyse($("#o").value.trim(),$("#d").value.trim());if(S.a)render()});
+ $("#loc")?.addEventListener("click",()=>{if(!navigator.geolocation){$("#err").textContent="Location is not available in this browser.";return}navigator.geolocation.getCurrentPosition(pos=>{const c=[pos.coords.latitude,pos.coords.longitude],n=Object.keys(LOC).sort((a,b)=>km(c,LOC[a])-km(c,LOC[b]))[0];$("#o").value=n;$("#err").textContent="Using nearest demo landmark: "+n},()=>{$("#err").textContent="Location permission was not granted."})});
+ document.querySelectorAll("[data-r]").forEach(b=>b.addEventListener("click",()=>{S.sel=+b.dataset.r;render()}));
+ document.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>send(b.dataset.q)));
+ $("#cf")?.addEventListener("submit",e=>{e.preventDefault();const v=$("#cq").value.trim();if(v)send(v)});
+ document.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>{S.type=b.dataset.t;render()}));
+ document.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>{store.set("hist",store.get("hist",[]).filter(x=>x.id!==+b.dataset.del));render()}));
+ $("#clr")?.addEventListener("click",()=>{store.set("hist",[]);render()});
+ $("#pf")?.addEventListener("submit",e=>{e.preventDefault();const t=$("#pt").value.trim(),er=$("#pe"),last=store.get("lastRep",0);
+  if($("#hp").value)return;if(t.length<15){er.textContent="Add a little more detail (at least 15 characters).";return}
+  if(Date.now()-last<30000){er.textContent="Please wait 30 seconds between reports.";return}
+  const r=store.get("reports",[]);r.unshift({c:$("#pc").value,t,l:$("#pl").value.trim(),s:"Pending review",w:new Date().toISOString().slice(0,10)});store.set("reports",r.slice(0,30));store.set("lastRep",Date.now());render()});
+ $("#prf")?.addEventListener("submit",e=>{e.preventDefault();store.set("prefs",{mode:$("#pm").value,lang:$("#pg").value,acc:$("#pa").checked});$("#ps").textContent="Saved."})}
+async function send(q){S.chat.push({r:"u",t:q});render();const c=$("#chat");c.insertAdjacentHTML("beforeend",'<div class="msg a" id="typ">Thinking…</div>');c.scrollTop=1e9;await tick(450);S.chat.push({r:"a",t:reply(q)+"\n(Demo assistant, rule-based)"});render();$("#chat").scrollTop=1e9}
+function bind2(){const B=document.body;
+ $("#hb").onclick=()=>{B.classList.toggle("open");$("#hb").setAttribute("aria-expanded",B.classList.contains("open"))};
+ document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;store.set("lang",LANG);render()});
+ document.querySelectorAll("[data-layer]").forEach(b=>b.onclick=()=>{S.layer=S.layer===false;render()});
+ $("#hf")?.addEventListener("submit",async e=>{e.preventDefault();const o=$("#ho").value.trim(),d=$("#hd").value.trim();location.hash="route";await tick(50);await analyse(o,d);render()});
+ $(".scrim").onclick=()=>B.classList.remove("open");
+ document.querySelectorAll("nav.side a").forEach(a=>a.addEventListener("click",()=>{if(innerWidth<=860)B.classList.remove("open")}))}
+function render(){const p=location.hash.slice(1)||"home",pg=V[p]?p:"home";
+ const links=PAGES.map(([k,l,ic])=>`<a href="#${k}" title="${l}" ${k===pg?'aria-current="page"':""}><b aria-hidden="true">${ic}</b><span>${l}</span></a>`).join("");
+ document.querySelector("nav.side").innerHTML=`<div class="brand">${LOGO}<span>Rightway AI</span></div>${links}<div style="margin-top:auto"><span class="badge">DEMO MODE</span></div>`;
+ $(".top").innerHTML=`<button class="hb" id="hb" aria-label="Menu" aria-expanded="${document.body.classList.contains("open")}">☰</button><div class="brand">${LOGO}Rightway AI</div><div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="${LANG==="en"}">EN</button><button data-lang="ta" aria-pressed="${LANG==="ta"}">தமிழ்</button></div>`;
+ $("#view").innerHTML=V[pg]();bind();bind2();tr(document.body)}
+addEventListener("hashchange",()=>{render();scrollTo(0,0)});render();
+</script></body></html>
